@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<addon id="script.copacetic.helper" name="Copacetic Helper" version="2.0.0~alpha2" provider-name="realcopacetic">
+  <requires>
+    <import addon="xbmc.addon" version="21.0.0" />
+    <import addon="xbmc.python" version="3.0.1" />
+    <!-- Kodi's own script.module.pil is 5.1.0 whatever Pillow it bundles, so no higher version installs. -->
+    <import addon="script.module.pil" version="5.1.0" />
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="plugin.py">
+    <provides>video audio</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" />
+  <extension point="xbmc.python.script" library="script.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="kodi.context.item">
+    <menu id="kodi.core.main">
+      <!-- Order: Kodi lists these rows last, in this order. A skin can draw its menu from the
+           first of Shuffle to Unpin (Copacetic 2 does), so the rows above Shuffle then close
+           the menu and the rows from it on lead it -->
+      <!-- Played state: album_played / album_unplayed / album_resume (part-heard, past its
+           first track) hold the focused album's DBID, published by the progress serve
+           (plugin/areas/progress.py progressbar). Not a music video album node (its DBID
+           is a videodb id) or a disc node -->
+      <item library="context.py" args="action=mark_album,played=true">
+        <label>32842</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(ListItem.DBType,album) + String.IsEmpty(ListItem.Property(musicvideomediatype)) + String.IsEmpty(ListItem.DiscNumber) + !String.IsEqual(Window(home).Property(album_played),ListItem.DBID)</visible>
+      </item>
+      <item library="context.py" args="action=mark_album">
+        <label>32843</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(ListItem.DBType,album) + String.IsEmpty(ListItem.Property(musicvideomediatype)) + String.IsEmpty(ListItem.DiscNumber) + !String.IsEqual(Window(home).Property(album_unplayed),ListItem.DBID)</visible>
+      </item>
+      <!-- Rewatch: rewatch holds the focused show's or season's DBID while its bar shows a
+           rewatch, published by the progress serve (plugin/areas/progress.py progressbar),
+           and rewatch_show its show's, which the action marks stopped on this device -->
+      <item library="context.py" args="action=stop_rewatch">
+        <label>32850</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Integer.IsGreater(ListItem.DBID,0) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + String.IsEqual(Window(home).Property(rewatch),ListItem.DBID)</visible>
+      </item>
+      <item library="context.py" args="action=refresh_cached">
+        <label>32835</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Integer.IsGreater(ListItem.DBID,0) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,musicvideo) | String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,song)]</visible>
+      </item>
+      <!-- Folder state: art_details_unmarked / art_details_marked hold the focused Pictures
+           folder's path, published by the art_details serve (plugin/areas/metadata.py), so
+           a folder shows one item or the other; one inside a marked folder shows neither.
+           Not inside an archive: Kodi keeps the inner URL's user details there. No mark
+           on a multipath source, which no picture path starts with and no walk lists -->
+      <item library="context.py" args="action=art_details_folder,mark=true">
+        <label>32847</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Addon.SettingBool(script.copacetic.helper,wikidata) + Window.IsActive(pictures) + ListItem.IsFolder + !String.StartsWith(ListItem.FolderPath,multipath://) + !String.StartsWith(ListItem.FolderPath,zip://) + !String.StartsWith(ListItem.FolderPath,rar://) + !String.StartsWith(ListItem.FolderPath,archive://) + String.IsEqual(Window(home).Property(art_details_unmarked),ListItem.FolderPath)</visible>
+      </item>
+      <item library="context.py" args="action=art_details_folder">
+        <label>32848</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Addon.SettingBool(script.copacetic.helper,wikidata) + Window.IsActive(pictures) + ListItem.IsFolder + !String.StartsWith(ListItem.FolderPath,zip://) + !String.StartsWith(ListItem.FolderPath,rar://) + !String.StartsWith(ListItem.FolderPath,archive://) + String.IsEqual(Window(home).Property(art_details_marked),ListItem.FolderPath)</visible>
+      </item>
+      <!-- Only where the art_details serve finds no details.json, never over one, and
+           with wikidata on: its kept matches give the starter its artist -->
+      <item library="context.py" args="action=art_details_file">
+        <label>32853</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Addon.SettingBool(script.copacetic.helper,wikidata) + Window.IsActive(pictures) + ListItem.IsFolder + String.IsEqual(Window(home).Property(art_details_no_file),ListItem.FolderPath)</visible>
+      </item>
+      <!-- A work on an artist's gallery rail (info=art_rail&kind=gallery), while the
+           wikidata setting is on: creator holds its artist's Q-id; a work with no
+           English label saves as Untitled (art_details.gallery_work) -->
+      <item library="context.py" args="action=art_save">
+        <label>32851</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Addon.SettingBool(script.copacetic.helper,wikidata) + String.StartsWith(ListItem.FileNameAndPath,plugin://script.copacetic.helper/art_rail/) + !String.IsEmpty(ListItem.Property(creator))</visible>
+      </item>
+      <item library="context.py" args="action=art_save,choose=true">
+        <label>32852</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Addon.SettingBool(script.copacetic.helper,wikidata) + String.StartsWith(ListItem.FileNameAndPath,plugin://script.copacetic.helper/art_rail/) + !String.IsEmpty(ListItem.Property(creator))</visible>
+      </item>
+      <!-- Shuffle to Unlike test helper_active: set by the service only while an opted-in
+           skin is active (service/monitor.py), so the items never show in other skins -->
+      <item library="context.py" args="action=shuffle">
+        <label>32820</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + String.IsEmpty(ListItem.Property(speed_dial)) + [[Integer.IsGreater(ListItem.DBID,0) + [String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album) | [String.IsEqual(ListItem.DBType,genre) + !String.IsEmpty(ListItem.Genre)]]] | [String.StartsWith(ListItem.FolderPath,musicdb://) + [String.IsEqual(ListItem.DBType,year) | String.IsEqual(ListItem.DBType,originalyear)]] | [[String.StartsWith(ListItem.FolderPath,special://musicplaylists/) | String.StartsWith(ListItem.FolderPath,special://profile/playlists/music/)] + [String.EndsWith(ListItem.FolderPath,.xsp) | String.EndsWith(ListItem.FolderPath,.m3u) | String.EndsWith(ListItem.FolderPath,.m3u8)]]]</visible>
+      </item>
+      <item library="context.py" args="action=start_mix">
+        <label>32821</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + String.IsEmpty(ListItem.Property(speed_dial)) + [[Integer.IsGreater(ListItem.DBID,0) + [String.IsEqual(ListItem.DBType,song) | String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album) | [String.IsEqual(ListItem.DBType,genre) + !String.IsEmpty(ListItem.Genre)]]] | [String.StartsWith(ListItem.FolderPath,musicdb://) + [String.IsEqual(ListItem.DBType,year) | String.IsEqual(ListItem.DBType,originalyear)]]]</visible>
+      </item>
+      <item library="context.py" args="action=rate_song">
+        <label>32822</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(ListItem.DBType,song) + Integer.IsGreater(Skin.String(like_threshold),0) + Integer.IsLess(ListItem.UserRating,Skin.String(like_threshold))</visible>
+      </item>
+      <item library="context.py" args="action=rate_song,rating=0">
+        <label>32823</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(ListItem.DBType,song) + Integer.IsGreater(Skin.String(like_threshold),0) + !Integer.IsLess(ListItem.UserRating,Skin.String(like_threshold))</visible>
+      </item>
+      <!-- Pin/Unpin test helper_speed_dial: set with helper_active, only while the skin names
+           info=speed_dial in its templates or XML (shared/speed_dial.py skin_uses_speed_dial) -->
+      <!-- Pinned state: speed_dial_<type><digits> and speed_dial_playlist hold the pinned keys
+           (shared/speed_dial.py publish); one property per ID length, so only a whole ID matches -->
+      <item library="context.py" args="action=pin">
+        <label>32824</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_speed_dial)) + [[Integer.IsGreater(ListItem.DBID,0) + [[String.IsEqual(ListItem.DBType,song) + ![String.Contains(Window(home).Property(speed_dial_song1),ListItem.DBID) | [Integer.IsGreater(ListItem.DBID,9) + String.Contains(Window(home).Property(speed_dial_song2),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99) + String.Contains(Window(home).Property(speed_dial_song3),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999) + String.Contains(Window(home).Property(speed_dial_song4),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,9999) + String.Contains(Window(home).Property(speed_dial_song5),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99999) + String.Contains(Window(home).Property(speed_dial_song6),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999999) + String.Contains(Window(home).Property(speed_dial_song7),ListItem.DBID)]]] | [String.IsEqual(ListItem.DBType,artist) + ![String.Contains(Window(home).Property(speed_dial_artist1),ListItem.DBID) | [Integer.IsGreater(ListItem.DBID,9) + String.Contains(Window(home).Property(speed_dial_artist2),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99) + String.Contains(Window(home).Property(speed_dial_artist3),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999) + String.Contains(Window(home).Property(speed_dial_artist4),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,9999) + String.Contains(Window(home).Property(speed_dial_artist5),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99999) + String.Contains(Window(home).Property(speed_dial_artist6),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999999) + String.Contains(Window(home).Property(speed_dial_artist7),ListItem.DBID)]]] | [String.IsEqual(ListItem.DBType,album) + ![String.Contains(Window(home).Property(speed_dial_album1),ListItem.DBID) | [Integer.IsGreater(ListItem.DBID,9) + String.Contains(Window(home).Property(speed_dial_album2),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99) + String.Contains(Window(home).Property(speed_dial_album3),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999) + String.Contains(Window(home).Property(speed_dial_album4),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,9999) + String.Contains(Window(home).Property(speed_dial_album5),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99999) + String.Contains(Window(home).Property(speed_dial_album6),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999999) + String.Contains(Window(home).Property(speed_dial_album7),ListItem.DBID)]]]]] | [[String.StartsWith(ListItem.FolderPath,special://musicplaylists/) | String.StartsWith(ListItem.FolderPath,special://profile/playlists/music/)] + [String.EndsWith(ListItem.FolderPath,.xsp) | String.EndsWith(ListItem.FolderPath,.m3u) | String.EndsWith(ListItem.FolderPath,.m3u8)] + !String.Contains(Window(home).Property(speed_dial_playlist),ListItem.FolderPath)]]</visible>
+      </item>
+      <item library="context.py" args="action=unpin">
+        <label>32825</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_speed_dial)) + String.IsEmpty(ListItem.Property(speed_dial)) + [[Integer.IsGreater(ListItem.DBID,0) + [[String.IsEqual(ListItem.DBType,song) + [String.Contains(Window(home).Property(speed_dial_song1),ListItem.DBID) | [Integer.IsGreater(ListItem.DBID,9) + String.Contains(Window(home).Property(speed_dial_song2),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99) + String.Contains(Window(home).Property(speed_dial_song3),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999) + String.Contains(Window(home).Property(speed_dial_song4),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,9999) + String.Contains(Window(home).Property(speed_dial_song5),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99999) + String.Contains(Window(home).Property(speed_dial_song6),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999999) + String.Contains(Window(home).Property(speed_dial_song7),ListItem.DBID)]]] | [String.IsEqual(ListItem.DBType,artist) + [String.Contains(Window(home).Property(speed_dial_artist1),ListItem.DBID) | [Integer.IsGreater(ListItem.DBID,9) + String.Contains(Window(home).Property(speed_dial_artist2),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99) + String.Contains(Window(home).Property(speed_dial_artist3),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999) + String.Contains(Window(home).Property(speed_dial_artist4),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,9999) + String.Contains(Window(home).Property(speed_dial_artist5),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99999) + String.Contains(Window(home).Property(speed_dial_artist6),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999999) + String.Contains(Window(home).Property(speed_dial_artist7),ListItem.DBID)]]] | [String.IsEqual(ListItem.DBType,album) + [String.Contains(Window(home).Property(speed_dial_album1),ListItem.DBID) | [Integer.IsGreater(ListItem.DBID,9) + String.Contains(Window(home).Property(speed_dial_album2),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99) + String.Contains(Window(home).Property(speed_dial_album3),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999) + String.Contains(Window(home).Property(speed_dial_album4),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,9999) + String.Contains(Window(home).Property(speed_dial_album5),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,99999) + String.Contains(Window(home).Property(speed_dial_album6),ListItem.DBID)] | [Integer.IsGreater(ListItem.DBID,999999) + String.Contains(Window(home).Property(speed_dial_album7),ListItem.DBID)]]]]] | [[String.StartsWith(ListItem.FolderPath,special://musicplaylists/) | String.StartsWith(ListItem.FolderPath,special://profile/playlists/music/)] + [String.EndsWith(ListItem.FolderPath,.xsp) | String.EndsWith(ListItem.FolderPath,.m3u) | String.EndsWith(ListItem.FolderPath,.m3u8)] + String.Contains(Window(home).Property(speed_dial_playlist),ListItem.FolderPath)]]</visible>
+      </item>
+      <!-- album_resume: see Played state, above Mark as played -->
+      <item library="context.py" args="action=play_album_resume,resume=true">
+        <label>32844</label>
+        <visible>!String.IsEmpty(Window(home).Property(helper_active)) + Integer.IsGreater(ListItem.DBID,0) + String.IsEqual(ListItem.DBType,album) + String.IsEmpty(ListItem.Property(musicvideomediatype)) + String.IsEmpty(ListItem.DiscNumber) + String.IsEqual(Window(home).Property(album_resume),ListItem.DBID)</visible>
+      </item>
+    </menu>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+    <assets>
+      <icon>resources/icon.avif</icon>
+      <fanart>resources/fanart.avif</fanart>
+      <screenshot>resources/Backstage,_so_you_can_sit_back.avif</screenshot>
+      <screenshot>resources/Sing_along,_line_by_line.avif</screenshot>
+      <screenshot>resources/A_fresh_mix_every_day,_made_from_what_you_play.avif</screenshot>
+      <screenshot>resources/Try_the_trailer_before_you_commit.avif</screenshot>
+      <screenshot>resources/Go_on_then,_one_more_episode.avif</screenshot>
+      <screenshot>resources/Every_film_brings_its_own_colours.avif</screenshot>
+      <screenshot>resources/Something_for_every_mood.avif</screenshot>
+      <screenshot>resources/Two_free_keys,_a_lot_more_to_explore.avif</screenshot>
+      <screenshot>resources/Something_beautiful_while_you_decide.avif</screenshot>
+      <screenshot>resources/The_album_ends,_the_music_carries_on.avif</screenshot>
+    </assets>
+    <summary lang="en_GB">Every real good time needs a little help.</summary>
+    <description lang="en_GB">Stay on the sofa. Copacetic Helper works behind the scenes of the Copacetic 2 skin: trailers play as you browse, one press skips the intro, lyrics keep time with the song, and there's a fresh mix of your music every day.[CR]TMDB and ListenBrainz need your own free token in its settings; Deezer, TheIntroDB, LRCLIB and Wikidata need none, and each can be turned off.[CR]This product uses the TMDB API but is not endorsed or certified by TMDB (https://www.themoviedb.org).</description>
+    <summary lang="de_DE">Für eine richtig gute Zeit braucht es ein wenig Hilfe.</summary>
+    <description lang="de_DE">Einfach auf dem Sofa bleiben. Copacetic Helper arbeitet im Hintergrund des Skins Copacetic 2: Trailer laufen beim Stöbern, ein Tastendruck überspringt das Intro, Liedtexte laufen im Takt mit, und jeden Tag wartet ein neuer Mix aus der eigenen Musik.[CR]TMDB und ListenBrainz benötigen einen eigenen kostenlosen Token in den Einstellungen; Deezer, TheIntroDB, LRCLIB und Wikidata benötigen keinen, und jeder Dienst lässt sich abschalten.[CR]Dieses Produkt verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert (https://www.themoviedb.org).</description>
+    <summary lang="es_ES">Todo buen rato necesita un poco de ayuda.</summary>
+    <description lang="es_ES">Quédese en el sofá. Copacetic Helper trabaja entre bastidores para el skin Copacetic 2: los tráileres se reproducen mientras navega, una pulsación salta la intro, las letras siguen el ritmo de la canción y cada día le espera un nuevo mix de su música.[CR]TMDB y ListenBrainz requieren que introduzca su propio token gratuito en los ajustes; Deezer, TheIntroDB, LRCLIB y Wikidata no necesitan ninguno, y cada servicio se puede desactivar.[CR]Este producto utiliza la API de TMDB, pero no está respaldado ni certificado por TMDB (https://www.themoviedb.org).</description>
+    <summary lang="fr_FR">Un vrai bon moment, ça demande un petit coup de main.</summary>
+    <description lang="fr_FR">Restez sur le canapé. Copacetic Helper travaille en coulisses pour l'habillage Copacetic 2 : les bandes-annonces se lancent pendant que vous naviguez, un appui passe l'intro, les paroles suivent la chanson et chaque jour apporte un nouveau mix de votre musique.[CR]TMDB et ListenBrainz demandent votre propre jeton gratuit dans les paramètres ; Deezer, TheIntroDB, LRCLIB et Wikidata n'en demandent pas, et chaque service peut être désactivé.[CR]Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB (https://www.themoviedb.org).</description>
+    <summary lang="it_IT">Per un vero divertimento serve un piccolo aiuto.</summary>
+    <description lang="it_IT">Resta sul divano. Copacetic Helper lavora dietro le quinte della skin Copacetic 2: i trailer partono mentre navighi, basta un tasto per saltare l'intro, i testi seguono la canzone e ogni giorno ti aspetta un nuovo mix della tua musica.[CR]TMDB e ListenBrainz richiedono un tuo token gratuito nelle impostazioni; Deezer, TheIntroDB, LRCLIB e Wikidata non ne richiedono, e ogni servizio si può disattivare.[CR]Questo prodotto utilizza l'API di TMDB ma non è approvato né certificato da TMDB (https://www.themoviedb.org).</description>
+    <summary lang="pl_PL">Naprawdę dobry czas wymaga odrobiny pomocy.</summary>
+    <description lang="pl_PL">Zostań na kanapie. Copacetic Helper pracuje za kulisami skóry Copacetic 2: zwiastuny odtwarzają się podczas przeglądania, jedno naciśnięcie pomija czołówkę, tekst podąża za piosenką, a każdego dnia czeka nowy miks twojej muzyki.[CR]TMDB i ListenBrainz wymagają własnego darmowego tokenu w ustawieniach; Deezer, TheIntroDB, LRCLIB i Wikidata go nie wymagają, a każdą usługę można wyłączyć.[CR]Ten produkt korzysta z API TMDB, ale nie jest wspierany ani certyfikowany przez TMDB (https://www.themoviedb.org).</description>
+    <summary lang="sv_SE">En riktigt skön stund behöver lite hjälp.</summary>
+    <description lang="sv_SE">Sitt kvar i soffan. Copacetic Helper jobbar bakom kulisserna åt skalet Copacetic 2: trailers spelas medan du bläddrar, ett tryck hoppar över introt, låttexten följer med i sången och varje dag väntar en ny mix av din musik.[CR]TMDB och ListenBrainz kräver en egen gratis token i inställningarna; Deezer, TheIntroDB, LRCLIB och Wikidata kräver ingen, och varje tjänst kan stängas av.[CR]Den här produkten använder TMDB API men är inte godkänd eller certifierad av TMDB (https://www.themoviedb.org).</description>
+    <summary lang="zh_CN">美好时光，也需要一点小帮手。</summary>
+    <description lang="zh_CN">安心坐在沙发上就好。Copacetic Helper 在幕后为 Copacetic 2 皮肤效力：浏览时预告片自动播放，按一下即可跳过片头，歌词与歌曲同步，每天还有一份取自你音乐库的新歌单。[CR]TMDB 和 ListenBrainz 需要在其设置中填写你自己的免费令牌；Deezer、TheIntroDB、LRCLIB 和 Wikidata 无需令牌，且每项都可关闭。[CR]本产品使用 TMDB API，但未经 TMDB 认可或认证 (https://www.themoviedb.org)。</description>
+    <summary lang="nl_NL">Elke heerlijke avond kan wat hulp gebruiken.</summary>
+    <description lang="nl_NL">Blijf lekker op de bank. Copacetic Helper werkt achter de schermen van de skin Copacetic 2: trailers spelen terwijl je bladert, met één druk sla je de intro over, songteksten lopen mee met het nummer en elke dag staat er een nieuwe mix van je muziek klaar.[CR]TMDB en ListenBrainz hebben je eigen gratis token nodig in de instellingen; Deezer, TheIntroDB, LRCLIB en Wikidata niet, en elke dienst kan worden uitgezet.[CR]Dit product gebruikt de TMDB-API, maar wordt niet ondersteund of gecertificeerd door TMDB (https://www.themoviedb.org).</description>
+    <summary lang="pt_BR">Todo bom momento precisa de uma ajudinha.</summary>
+    <description lang="pt_BR">Fique no sofá. O Copacetic Helper trabalha nos bastidores da skin Copacetic 2: trailers tocam enquanto você navega, um toque pula a abertura, as letras acompanham a música e todo dia há um novo mix das suas músicas.[CR]TMDB e ListenBrainz precisam do seu próprio token gratuito nas configurações; Deezer, TheIntroDB, LRCLIB e Wikidata não precisam de nenhum, e cada serviço pode ser desativado.[CR]Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB (https://www.themoviedb.org).</description>
+    <summary lang="pt_PT">Todos os bons momentos precisam de uma ajudinha.</summary>
+    <description lang="pt_PT">Fique no sofá. O Copacetic Helper trabalha nos bastidores do tema Copacetic 2: os trailers passam enquanto navega, basta um toque para saltar a introdução, as letras acompanham a música e todos os dias há um novo mix da sua música.[CR]O TMDB e o ListenBrainz precisam do seu próprio token gratuito nas definições; o Deezer, o TheIntroDB, o LRCLIB e o Wikidata não precisam de nenhum, e cada serviço pode ser desligado.[CR]Este produto utiliza a API do TMDB, mas não é apoiado nem certificado pelo TMDB (https://www.themoviedb.org).</description>
+    <summary lang="ru_RU">Приятному вечеру не помешает небольшая помощь.</summary>
+    <description lang="ru_RU">Не вставайте с дивана. Copacetic Helper работает за кулисами обложки Copacetic 2: трейлеры идут, пока вы листаете, заставка пропускается одним нажатием, текст следует за песней, а каждый день вас ждёт новый микс из вашей музыки.[CR]Для TMDB и ListenBrainz нужен ваш собственный бесплатный токен в настройках; для Deezer, TheIntroDB, LRCLIB и Wikidata он не нужен, и каждый сервис можно отключить.[CR]Этот продукт использует API TMDB, но не одобрен и не сертифицирован TMDB (https://www.themoviedb.org).</description>
+    <summary lang="uk_UA">Приємному вечору не завадить невелика допомога.</summary>
+    <description lang="uk_UA">Не вставайте з дивана. Copacetic Helper працює за лаштунками обкладинки Copacetic 2: трейлери йдуть, поки ви гортаєте, заставка пропускається одним натисканням, текст іде за піснею, а щодня на вас чекає новий мікс із вашої музики.[CR]Для TMDB і ListenBrainz потрібен ваш власний безкоштовний токен у налаштуваннях; для Deezer, TheIntroDB, LRCLIB і Wikidata він не потрібен, і кожен сервіс можна вимкнути.[CR]Цей продукт використовує API TMDB, але не схвалений і не сертифікований TMDB (https://www.themoviedb.org).</description>
+    <summary lang="cs_CZ">Příjemné chvíle potřebují trochu pomoci.</summary>
+    <description lang="cs_CZ">Zůstaňte na pohovce. Copacetic Helper pracuje v zákulisí vzhledu Copacetic 2: upoutávky běží při procházení, úvod přeskočíte jedním stiskem, texty drží krok s písní a každý den čeká nový mix vaší hudby.[CR]TMDB a ListenBrainz potřebují váš vlastní bezplatný token v nastavení; Deezer, TheIntroDB, LRCLIB a Wikidata žádný nepotřebují a každou službu lze vypnout.[CR]Tento produkt používá API TMDB, ale není společností TMDB schválen ani certifikován (https://www.themoviedb.org).</description>
+    <summary lang="hu_HU">A jó szórakozáshoz is kell egy kis segítség.</summary>
+    <description lang="hu_HU">Maradjon a kanapén. A Copacetic Helper a Copacetic 2 felszín kulisszái mögött dolgozik: böngészés közben futnak az előzetesek, a főcím egyetlen gombnyomással átugorható, a dalszöveg együtt halad a dallal, és minden nap új válogatás várja a saját zenéiből.[CR]A TMDB és a ListenBrainz saját, ingyenes tokent igényel a beállításokban; a Deezer, a TheIntroDB, az LRCLIB és a Wikidata nem, és mindegyik szolgáltatás kikapcsolható.[CR]Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem tanúsítja (https://www.themoviedb.org).</description>
+    <summary lang="da_DK">Enhver god stund kræver lidt hjælp.</summary>
+    <description lang="da_DK">Bliv i sofaen. Copacetic Helper arbejder bag kulisserne for skinnet Copacetic 2: trailere spiller, mens du bladrer, ét tryk springer introen over, sangteksterne følger med sangen, og hver dag venter der et nyt mix af din musik.[CR]TMDB og ListenBrainz kræver din egen gratis token i indstillingerne; Deezer, TheIntroDB, LRCLIB og Wikidata kræver ingen, og hver tjeneste kan slås fra.[CR]Dette produkt bruger TMDB's API, men er hverken godkendt eller certificeret af TMDB (https://www.themoviedb.org).</description>
+    <summary lang="nb_NO">Enhver god stund trenger litt hjelp.</summary>
+    <description lang="nb_NO">Bli sittende i sofaen. Copacetic Helper jobber bak kulissene for drakten Copacetic 2: trailere spilles mens du blar, ett trykk hopper over introen, sangtekstene følger sangen, og hver dag venter en ny miks av musikken din.[CR]TMDB og ListenBrainz trenger ditt eget gratis token i innstillingene; Deezer, TheIntroDB, LRCLIB og Wikidata trenger ingen, og hver tjeneste kan slås av.[CR]Dette produktet bruker TMDB sitt API, men er verken godkjent eller sertifisert av TMDB (https://www.themoviedb.org).</description>
+    <summary lang="fi_FI">Mukava hetki kaipaa pientä apua.</summary>
+    <description lang="fi_FI">Pysy sohvalla. Copacetic Helper tekee työnsä Copacetic 2 -ulkoasun kulisseissa: trailerit pyörivät selatessa, yksi painallus ohittaa intron, sanoitukset kulkevat kappaleen mukana ja joka päivä odottaa uusi mixi omasta musiikistasi.[CR]TMDB ja ListenBrainz tarvitsevat oman maksuttoman tokenin asetuksiin; Deezer, TheIntroDB, LRCLIB ja Wikidata eivät tarvitse, ja jokaisen palvelun voi poistaa käytöstä.[CR]Tämä tuote käyttää TMDB:n rajapintaa, mutta TMDB ei ole hyväksynyt tai sertifioinut sitä (https://www.themoviedb.org).</description>
+    <summary lang="ja_JP">とびきりの時間には、ちょっとした助けを。</summary>
+    <description lang="ja_JP">ソファに座ったままで大丈夫。Copacetic Helperが、スキン「Copacetic 2」を舞台裏で支えます。作品を眺めているうちに予告編が流れ、ボタンひとつでイントロを飛ばし、歌詞は曲に合わせて進み、手持ちの音楽から作った新しいミックスが毎日届きます。[CR]TMDBとListenBrainzを使うには、ご自身の無料トークンを設定に入力してください。Deezer、TheIntroDB、LRCLIB、Wikidataにトークンは不要です。どのサービスも個別にオフにできます。[CR]本製品はTMDBのAPIを使用していますが、TMDBによる推奨または認定を受けたものではありません（https://www.themoviedb.org）。</description>
+    <summary lang="ko_KR">정말 좋은 시간에는 작은 도움이 필요하죠.</summary>
+    <description lang="ko_KR">소파에 편히 앉아 계세요. Copacetic Helper가 Copacetic 2 스킨 뒤에서 일합니다. 둘러보는 동안 예고편이 재생되고, 버튼 한 번이면 인트로를 건너뛰며, 가사는 노래에 맞춰 흐르고, 내 음악으로 만든 새로운 믹스가 매일 기다립니다.[CR]TMDB와 ListenBrainz를 쓰려면 설정에 무료로 발급받은 본인의 토큰을 입력해야 합니다. Deezer, TheIntroDB, LRCLIB, Wikidata는 토큰이 필요 없으며, 서비스마다 따로 끌 수 있습니다.[CR]이 제품은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다(https://www.themoviedb.org).</description>
+  </extension>
+</addon>

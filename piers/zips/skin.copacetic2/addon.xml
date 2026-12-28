@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.copacetic2" version="1.0.0~alpha2" name="Copacetic 2" provider-name="realcopacetic">
+	<requires>
+		<import addon="xbmc.gui" version="5.18.0" />
+		<import addon="script.copacetic.helper" version="2.0.0~alpha2" />
+		<import addon="resource.fonts.copacetic2" version="1.0.0" optional="true" />
+	</requires>
+	<extension point="xbmc.gui.skin" defaultthemename="Textures.xbt" effectslowdown="1.0" debugging="false">
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="16x9" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
+		<assets>
+			<icon>resources/icon.avif</icon>
+			<fanart>resources/fanart.avif</fanart>
+			<screenshot>resources/Dim_the_lights.avif</screenshot>
+			<screenshot>resources/A_Home_screen_that_gets_out_of_the_way.avif</screenshot>
+			<screenshot>resources/Let_the_poster_set_the_mood.avif</screenshot>
+			<screenshot>resources/Big_pictures_for_big_decisions.avif</screenshot>
+			<screenshot>resources/See_if_it_ends_before_bedtime.avif</screenshot>
+			<screenshot>resources/Your_shelves,_looking_their_best.avif</screenshot>
+			<screenshot>resources/Pick_up_right_where_you_left_off.avif</screenshot>
+			<screenshot>resources/All_that_artwork,_finally_on_show.avif</screenshot>
+			<screenshot>resources/Make_it_yours_and_watch_it_change.avif</screenshot>
+			<screenshot>resources/Put_a_record_on.avif</screenshot>
+			<screenshot>resources/Find_something_good_on_tonight.avif</screenshot>
+			<screenshot>resources/Channel_surfing,_minus_the_guesswork.avif</screenshot>
+		</assets>
+		<summary lang="en_GB">A real good time with your media.</summary>
+		<description lang="en_GB">You put real care into your library. Copacetic 2 gives it the big screen it deserves: your artwork front and centre, trailers that play as you browse, and nothing in the way. Choosing what to put on becomes half the fun.</description>
+		<summary lang="de_DE">Eine richtig gute Zeit mit den eigenen Medien.</summary>
+		<description lang="de_DE">In einer guten Bibliothek steckt viel Liebe. Copacetic 2 gibt ihr die große Bühne, die sie verdient: Das Artwork steht im Mittelpunkt, Trailer laufen beim Stöbern, und nichts lenkt ab. Schon das Aussuchen ist der halbe Spaß.</description>
+		<summary lang="es_ES">Un buen rato con su contenido multimedia.</summary>
+		<description lang="es_ES">Ha cuidado su biblioteca con cariño. Copacetic 2 le da la gran pantalla que merece: sus ilustraciones en primer plano, tráileres que se reproducen mientras navega y nada que estorbe. Elegir qué poner ya es la mitad de la diversión.</description>
+		<summary lang="fr_FR">Un vrai bon moment avec vos médias.</summary>
+		<description lang="fr_FR">Vous avez pris soin de votre médiathèque. Copacetic 2 lui offre le grand écran qu'elle mérite : vos illustrations au premier plan, des bandes-annonces qui se lancent pendant que vous naviguez, et rien de superflu. Choisir devient la moitié du plaisir.</description>
+		<summary lang="it_IT">Un vero divertimento con i tuoi media.</summary>
+		<description lang="it_IT">Hai curato la tua libreria con passione. Copacetic 2 le dà il grande schermo che merita: il tuo artwork in primo piano, trailer che partono mentre navighi e niente di troppo. Scegliere cosa guardare o ascoltare diventa metà del divertimento.</description>
+		<summary lang="pl_PL">Naprawdę dobry czas z twoimi mediami.</summary>
+		<description lang="pl_PL">Twoja biblioteka powstała z pasji. Copacetic 2 daje jej duży ekran, na jaki zasługuje: grafika na pierwszym planie, zwiastuny odtwarzane podczas przeglądania i nic, co by przeszkadzało. Samo wybieranie to już połowa zabawy.</description>
+		<summary lang="sv_SE">En riktigt skön stund med dina medier.</summary>
+		<description lang="sv_SE">Du har lagt ner omsorg på ditt bibliotek. Copacetic 2 ger det den stora skärm det förtjänar: dina bilder i centrum, trailers som spelas medan du bläddrar och inget som stör. Att välja blir halva nöjet.</description>
+		<summary lang="zh_CN">与你的媒体共度美好时光。</summary>
+		<description lang="zh_CN">你用心打造了自己的资料库，Copacetic 2 给它一块配得上的大屏幕：图片始终是主角，浏览时预告片随之播放，没有多余的干扰。挑选看什么、听什么，本身就是一种乐趣。[CR]中文请在 设置 › 界面 › 皮肤 › 字体 中选择 Arial；安装 resource.fonts.copacetic2 字体插件后，可改选与皮肤风格一致的 Noto Sans SC。</description>
+		<summary lang="nl_NL">Een heerlijke avond met je media.</summary>
+		<description lang="nl_NL">Je hebt je bibliotheek met zorg opgebouwd. Copacetic 2 geeft haar het grote scherm dat ze verdient: je artwork voorop, trailers die spelen terwijl je bladert, en niets dat in de weg zit. Kiezen wat je opzet, is al de halve pret.</description>
+		<summary lang="pt_BR">Bons momentos de verdade com a sua mídia.</summary>
+		<description lang="pt_BR">Você cuidou da sua biblioteca com carinho. O Copacetic 2 dá a ela a tela grande que merece: suas artes em primeiro plano, trailers que tocam enquanto você navega e nada para atrapalhar. Escolher o que ver já é metade da diversão.</description>
+		<summary lang="pt_PT">Momentos mesmo bons com os seus conteúdos.</summary>
+		<description lang="pt_PT">A sua coleção foi feita com carinho. O Copacetic 2 dá-lhe o grande ecrã que merece: as imagens em primeiro plano, trailers que passam enquanto navega e nada a atrapalhar. Escolher o que ver já é metade da diversão.</description>
+		<summary lang="ru_RU">По-настоящему приятный вечер с вашей медиатекой.</summary>
+		<description lang="ru_RU">Вы собирали медиатеку с душой. Copacetic 2 даёт ей большой экран, которого она достойна: ваши обложки в центре внимания, трейлеры идут, пока вы листаете, и ничего лишнего. Выбирать, что включить, — уже половина удовольствия.</description>
+		<summary lang="uk_UA">Справді приємний вечір із вашою медіатекою.</summary>
+		<description lang="uk_UA">Ви збирали медіатеку з душею. Copacetic 2 дає їй великий екран, на який вона заслуговує: ваші зображення в центрі уваги, трейлери йдуть, поки ви гортаєте, і нічого зайвого. Обирати, що ввімкнути, — уже половина задоволення.</description>
+		<summary lang="cs_CZ">Opravdu příjemné chvíle s vašimi médii.</summary>
+		<description lang="cs_CZ">Svou knihovnu jste budovali s péčí. Copacetic 2 jí dává velké plátno, jaké si zaslouží: vaše obrázky v hlavní roli, upoutávky, které běží při procházení, a nic, co by překáželo. Už samotné vybírání je půlka zábavy.</description>
+		<summary lang="hu_HU">Igazán jó szórakozás a saját médiatárával.</summary>
+		<description lang="hu_HU">Sok gondoskodás van a médiatárában. A Copacetic 2 megadja neki a nagy képernyőt, amelyet megérdemel: középpontban a képek, böngészés közben futó előzetesek, és semmi, ami útban lenne. Már a választás is az élmény fele.</description>
+		<summary lang="da_DK">En rigtig god stund med dine medier.</summary>
+		<description lang="da_DK">Du har lagt kærlighed i dit bibliotek. Copacetic 2 giver det den store skærm, det fortjener: din grafik i centrum, trailere, der spiller, mens du bladrer, og intet, der er i vejen. At vælge er allerede halvdelen af fornøjelsen.</description>
+		<summary lang="nb_NO">En skikkelig god stund med mediene dine.</summary>
+		<description lang="nb_NO">Du har lagt omtanke i biblioteket ditt. Copacetic 2 gir det den store skjermen det fortjener: bildene dine i sentrum, trailere som spilles mens du blar, og ingenting i veien. Å velge blir halve moroa.</description>
+		<summary lang="fi_FI">Todella mukava hetki oman median parissa.</summary>
+		<description lang="fi_FI">Kirjastosi on koottu huolella. Copacetic 2 antaa sille sen ansaitseman suuren näytön: kuvat pääosassa, selatessa pyörivät trailerit eikä mitään tiellä. Jo valitseminen on puolet hauskuudesta.</description>
+		<summary lang="ja_JP">メディアと過ごす、とびきりの時間を。</summary>
+		<description lang="ja_JP">大切に育ててきたライブラリに、ふさわしい大画面を。Copacetic 2の主役はアートワーク。作品を眺めているうちに予告編が流れ出し、余計なものは何ひとつありません。「次は何にしよう」と迷う時間まで、楽しみのひとつになります。[CR]日本語を表示するには、「設定」›「インターフェース」›「スキン」›「フォント」でArialを選んでください。フォントアドオンresource.fonts.copacetic2を入れると、スキンに合ったNoto Sans JPも選べます。</description>
+		<summary lang="ko_KR">내 미디어와 함께하는 정말 좋은 시간.</summary>
+		<description lang="ko_KR">정성껏 모은 라이브러리, 이제 어울리는 큰 화면에서 만나 보세요. Copacetic 2는 아트워크를 주인공으로 내세우고, 둘러보는 동안 예고편을 틀어 주며, 불필요한 것은 모두 덜어 냅니다. 무엇을 볼지 고르는 순간부터 즐거워집니다.[CR]한국어를 표시하려면 설정 › 인터페이스 › 스킨 › 글꼴에서 Arial을 선택하세요. 글꼴 애드온 resource.fonts.copacetic2를 설치하면 스킨과 어울리는 Noto Sans KR도 선택할 수 있습니다.</description>
+	</extension>
+</addon>

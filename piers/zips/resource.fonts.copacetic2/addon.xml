@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="resource.fonts.copacetic2" name="Copacetic 2 Fonts" version="1.1.0" provider-name="realcopacetic">
+    <requires>
+        <import addon="kodi.resource" version="1.0.0" />
+    </requires>
+    <extension point="kodi.resource.font" />
+    <extension point="xbmc.addon.metadata">
+        <platform>all</platform>
+        <license>OFL-1.1</license>
+        <source>https://github.com/realcopacetic/resource.fonts.copacetic2</source>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+        </assets>
+        <summary lang="en_GB">Chinese, Japanese and Korean fonts for the Copacetic 2 skin</summary>
+        <description lang="en_GB">Onest, Sofia Sans Extra Condensed and DM Mono, each merged with Noto Sans, so Copacetic 2 can show Simplified Chinese, Japanese and Korean.</description>
+        <summary lang="zh_CN">Copacetic 2 皮肤的中文、日文和韩文字体</summary>
+        <description lang="zh_CN">Onest、Sofia Sans Extra Condensed 和 DM Mono 分别与思源黑体（Noto Sans）合并，让 Copacetic 2 能显示简体中文、日文和韩文。</description>
+        <summary lang="ja_JP">Copacetic 2 スキン用の中国語・日本語・韓国語フォント</summary>
+        <description lang="ja_JP">Onest、Sofia Sans Extra Condensed、DM Mono をそれぞれ Noto Sans と統合し、Copacetic 2 で簡体字中国語、日本語、韓国語を表示できるようにします。</description>
+        <summary lang="ko_KR">Copacetic 2 스킨용 중국어, 일본어, 한국어 글꼴</summary>
+        <description lang="ko_KR">Onest, Sofia Sans Extra Condensed, DM Mono를 각각 Noto Sans와 합쳐 Copacetic 2에서 중국어 간체, 일본어, 한국어를 표시할 수 있게 합니다.</description>
+    </extension>
+</addon>
