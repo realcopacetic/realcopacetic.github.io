@@ -4,14 +4,16 @@ Ash's own notes. Visitors want the [README](README.md).
 
 Kodi downloads straight from the `master` branch, so anything pushed there is live at once, and `master` must keep its name.
 
-## Before the next Kodi 20 or 21 update
+## Which branches Kodi 20 and 21 follow
 
-`git submodule update --remote` follows the branches named in `.gitmodules`, and two of those are out of date (28 December 2026):
+`git submodule update --remote` follows the branches named in `.gitmodules`:
 
-- `omega/skin.copacetic` names `master`, which is now called `2.x`.
-- `nexus/script.copacetic.helper` and `omega/script.copacetic.helper` name `main`, which is now helper 2.0, for the Kodi 22 skins. Helper 1.1.13, the one Kodi 20 and 21 get, is on the helper's `nexus` branch.
+| Folder | Copacetic | Copacetic Helper |
+| --- | --- | --- |
+| `nexus` (Kodi 20) | `nexus` | `nexus` |
+| `omega` (Kodi 21) | `2.x` | `nexus` |
 
-Correct these before running the steps, or the update can fail or put helper 2.0 in the Kodi 20 and 21 folders.
+Never point these at `main` in either repository: that is helper 2.0 and Copacetic 3.0, for Kodi 22 only.
 
 ## Pushing an update (Kodi 22)
 
@@ -24,8 +26,6 @@ The `piers` folder has no submodules. It takes ready-made zips, because Copaceti
 5. `git push origin`
 
 ## Pushing an update (Kodi 20 and 21)
-
-Read *Before the next Kodi 20 or 21 update* above first.
 
 0. To add a new addon, open terminal in repo folder: git submodule add https://github.com/realcopacetic/xyz
 1. Update the addon and bump the addon version number
