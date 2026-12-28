@@ -56,6 +56,9 @@ After doing 1, you need to do this to allow a pull request to be merged back to 
 
 ## Repository add-on changelog
 
+**1.3**
+- New icon and fanart, in the style of Copacetic 2's and the helper's. The zip people install by hand stays 1.2, as the install steps name it; Kodi then updates it to 1.3
+
 **1.2**
 - Kodi 22 gets its own folder, `piers`
 
