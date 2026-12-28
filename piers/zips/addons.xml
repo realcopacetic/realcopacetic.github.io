@@ -186,7 +186,7 @@
     <summary lang="ko_KR">정말 좋은 시간에는 작은 도움이 필요하죠.</summary>
     <description lang="ko_KR">소파에 편히 앉아 계세요. Copacetic Helper가 Copacetic 2 스킨 뒤에서 일합니다. 둘러보는 동안 예고편이 재생되고, 버튼 한 번이면 인트로를 건너뛰며, 가사는 노래에 맞춰 흐르고, 내 음악으로 만든 새로운 믹스가 매일 기다립니다.[CR]TMDB와 ListenBrainz를 쓰려면 설정에 무료로 발급받은 본인의 토큰을 입력해야 합니다. Deezer, TheIntroDB, LRCLIB, Wikidata는 토큰이 필요 없으며, 서비스마다 따로 끌 수 있습니다.[CR]이 제품은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다(https://www.themoviedb.org).</description>
   </extension>
-</addon><addon id="skin.copacetic" version="3.0.0~alpha2" name="Copacetic" provider-name="realcopacetic">
+</addon><addon id="skin.copacetic" version="3.0.0~alpha3" name="Copacetic" provider-name="realcopacetic">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 		<import addon="script.copacetic.helper" version="2.0.0~alpha2" />
