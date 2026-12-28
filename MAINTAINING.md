@@ -42,6 +42,10 @@ The `piers` folder has no submodules. It takes ready-made zips, because Copaceti
 
 If you clone repo with submodules on a new machine and get an error when updating submodules, check .gitmodules. script.copacetic.helper may need branch = main for it to know there is not a master branch. (Older advice: use `nexus` now, as above.)
 
+## The install page
+
+`index.html` is what people see in Kodi under *Install from zip file*. Its link needs something after it (Kodi skips it otherwise), so keep the lines below it. After changing it, look at it in Kodi before telling anyone.
+
 ## Useful git commands
 
 1. git submodule update --init --recursive --remote
@@ -57,7 +61,7 @@ After doing 1, you need to do this to allow a pull request to be merged back to 
 ## Repository add-on changelog
 
 **1.3**
-- New icon and fanart, in the style of Copacetic 2's and the helper's. The zip people install by hand stays 1.2, as the install steps name it; Kodi then updates it to 1.3
+- New icon and fanart, in the style of Copacetic 2's and the helper's. The install page and steps name it; the 1.2 zip stays in the repo because older links point to it
 
 **1.2**
 - Kodi 22 gets its own folder, `piers`
