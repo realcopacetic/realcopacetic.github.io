@@ -23,7 +23,7 @@ Copacetic 2 and Copacetic 3.0 are alphas, so expect rough edges.
 
 1. In *Settings > System > Add-ons*, turn on *Unknown sources*.
 2. In *Settings > File manager*, choose *Add source* and enter `https://realcopacetic.github.io`.
-3. In *Settings > Add-ons*, choose *Install from zip file*, open the source you added and pick `realcopacetic.github.io-1.2.zip`.
+3. In *Settings > Add-ons*, choose *Install from zip file*, open the source you added and pick `realcopacetic.github.io-1.3.zip`.
 4. Choose *Install from repository > realcopacetic Repository > Video add-ons > Copacetic Helper* and install it. Do this before the skin, even if you already have the helper, or Kodi can stop with a dependency error.
 5. In the same repository, choose *Look and feel > Skin*, then *Copacetic 2* or *Copacetic*, and install it.
 
