@@ -33,6 +33,7 @@ Moving from Copacetic 2.7 or earlier to 3.0 puts your menus, Home rows, views an
 
 ## Links
 
+- Copacetic 2: [forum thread](https://forum.kodi.tv/showthread.php?tid=390499), with videos, screenshots and a place for feedback
 - Copacetic: [code](https://github.com/realcopacetic/skin.copacetic) and [issues](https://github.com/realcopacetic/skin.copacetic/issues)
 - Copacetic Helper: [code](https://github.com/realcopacetic/script.copacetic.helper), [issues](https://github.com/realcopacetic/script.copacetic.helper/issues) and [guides for skinners](https://github.com/realcopacetic/script.copacetic.helper#documentation)
 
