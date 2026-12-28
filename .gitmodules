@@ -5,7 +5,7 @@
 [submodule "nexus/script.copacetic.helper"]
 	path = nexus/script.copacetic.helper
 	url = https://github.com/realcopacetic/script.copacetic.helper
-	branch = main
+	branch = nexus
 [submodule "nexus/resource.fonts.copacetic"]
 	path = nexus/resource.fonts.copacetic
 	url = https://github.com/realcopacetic/resource.fonts.copacetic
@@ -13,11 +13,11 @@
 [submodule "omega/skin.copacetic"]
 	path = omega/skin.copacetic
 	url = https://github.com/realcopacetic/skin.copacetic
-	branch = master
+	branch = 2.x
 [submodule "omega/script.copacetic.helper"]
 	path = omega/script.copacetic.helper
 	url = https://github.com/realcopacetic/script.copacetic.helper
-	branch = main
+	branch = nexus
 [submodule "omega/resource.fonts.copacetic"]
 	path = omega/resource.fonts.copacetic
 	url = https://github.com/realcopacetic/resource.fonts.copacetic
