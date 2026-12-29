@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.copacetic2" version="1.0.0~alpha3" name="Copacetic 2" provider-name="realcopacetic">
+<addon id="skin.copacetic2" version="1.0.0~alpha4" name="Copacetic 2" provider-name="realcopacetic">
 	<requires>
 		<import addon="xbmc.gui" version="5.18.0" />
 		<import addon="script.copacetic.helper" version="2.0.0~alpha2" />
-		<import addon="resource.fonts.copacetic2" version="1.0.0" optional="true" />
 	</requires>
 	<extension point="xbmc.gui.skin" defaultthemename="Textures.xbt" effectslowdown="1.0" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="16x9" />
