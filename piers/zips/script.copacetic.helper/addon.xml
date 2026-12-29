@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<addon id="script.copacetic.helper" name="Copacetic Helper" version="2.0.0~alpha2" provider-name="realcopacetic">
+<addon id="script.copacetic.helper" name="Copacetic Helper" version="2.0.0~alpha3" provider-name="realcopacetic">
   <requires>
     <import addon="xbmc.addon" version="21.0.0" />
     <import addon="xbmc.python" version="3.0.1" />

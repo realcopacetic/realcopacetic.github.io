@@ -36,7 +36,7 @@
         <summary lang="ko_KR">Copacetic 2 스킨용 중국어, 일본어, 한국어 글꼴</summary>
         <description lang="ko_KR">Onest, Sofia Sans Extra Condensed, DM Mono를 각각 Noto Sans와 합쳐 Copacetic 2에서 중국어 간체, 일본어, 한국어를 표시할 수 있게 합니다.</description>
     </extension>
-</addon><addon id="script.copacetic.helper" name="Copacetic Helper" version="2.0.0~alpha2" provider-name="realcopacetic">
+</addon><addon id="script.copacetic.helper" name="Copacetic Helper" version="2.0.0~alpha3" provider-name="realcopacetic">
   <requires>
     <import addon="xbmc.addon" version="21.0.0" />
     <import addon="xbmc.python" version="3.0.1" />
@@ -230,7 +230,7 @@
 		<description lang="sv_SE">Rensa bort röran med ett minimalt skal som är utformat för att ge maximal effekt åt de omslag som du skapar för dina favoritfilmer, tv-serier och musik. Copacetic är ett arbete av kärlek som har pågått i mer än fem år. Jag hoppas att du kommer att tycka om det.</description>
 		<description lang="zh_CN">使用简洁的外观清除杂乱，旨在让您为喜爱的电影、剧集和音乐精选的艺术作品发挥最大的影响力。Copacetic 是五年多来的心血结晶。希望您喜欢它。</description>
 	</extension>
-</addon><addon id="skin.copacetic2" version="1.0.0~alpha2" name="Copacetic 2" provider-name="realcopacetic">
+</addon><addon id="skin.copacetic2" version="1.0.0~alpha3" name="Copacetic 2" provider-name="realcopacetic">
 	<requires>
 		<import addon="xbmc.gui" version="5.18.0" />
 		<import addon="script.copacetic.helper" version="2.0.0~alpha2" />

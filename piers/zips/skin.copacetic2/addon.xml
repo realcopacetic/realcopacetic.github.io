@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.copacetic2" version="1.0.0~alpha2" name="Copacetic 2" provider-name="realcopacetic">
+<addon id="skin.copacetic2" version="1.0.0~alpha3" name="Copacetic 2" provider-name="realcopacetic">
 	<requires>
 		<import addon="xbmc.gui" version="5.18.0" />
 		<import addon="script.copacetic.helper" version="2.0.0~alpha2" />
